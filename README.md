@@ -2,6 +2,8 @@
 
 把任意 **OpenAI 兼容网关**接进 [dsh-go](https://github.com/)（DeepSeek Harness 手机版）的模型面板，并让本地服务跟引擎同生共死。
 
+> 本项目仓库：<https://github.com/l4ylowmay/dsh-go-marvis>
+
 手机上没有 systemd，proot 里的进程会随引擎退出而消失。这个项目解决两件小事：
 
 1. **接入**：把本地反代 / 公司内网 / 自建 one-api 注册成 dsh-go 的一个渠道，让它出现在「设置 › 模型 › 选择模型」里。
