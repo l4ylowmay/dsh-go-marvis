@@ -1,0 +1,31 @@
+# dshgw add 会在 cordis.patch.yml 里生成这样一段（示例值）。
+# 注意两处容易写错的地方：
+#   · reasoningEfforts.off 必须是 null，不能是 ""（空字符串会让整条路由的模型全部失效）
+#   · compat 只在路由上真的有推理模型时才出现
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      mygw:
+        displayName: 我的网关
+        apiKeyEnv: MYGW_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8088/v1
+        compat:
+          thinkingFormat: openai
+          supportsReasoningEffort: true
+        models:
+          - id: gpt-4o-mini
+            contextWindow: 128000
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: plain-model
+            reasoningEfforts: false
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: mygw
+    model: gpt-4o-mini
